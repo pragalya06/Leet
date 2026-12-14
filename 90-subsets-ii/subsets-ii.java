@@ -3,9 +3,12 @@ class Solution {
         ans.add(new ArrayList(ds));
         for(int i = ind;i<nums.length;i++){
             if(i > ind && nums[i]==nums[i-1]) continue;
-            ds.add(nums[i]);
-            f(i+1,nums,ans,ds);
-            ds.remove(ds.size()-1);
+            if(i<nums.length) {
+                ds.add(nums[i]);
+                f(i+1,nums,ans,ds);
+                ds.remove(ds.size()-1);
+            }
+            continue;
         }
     }
     public List<List<Integer>> subsetsWithDup(int[] nums) {
