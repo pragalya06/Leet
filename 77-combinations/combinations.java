@@ -4,8 +4,8 @@ class Solution {
             ans.add(new ArrayList<>(ds));
             return;
         }
-        for(int i = ind;i<=n;i++){
-            ds.add(i);
+        for(int i = ind;i<n;i++){
+            ds.add(i+1);
             f(i+1,n,k,ans,ds);
             ds.remove(ds.size()-1);
         }
@@ -13,7 +13,7 @@ class Solution {
     public List<List<Integer>> combine(int n, int k) {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> ds =new ArrayList<>();
-        f(1,n,k,ans,ds);
+        f(0,n,k,ans,ds);
         return ans;
     }
 }
