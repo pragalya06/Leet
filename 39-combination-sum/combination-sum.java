@@ -1,23 +1,23 @@
 class Solution {
-    void f(int i,int[]c,int t,List<Integer> ds,List<List<Integer>> ans){
-        if(i == c.length || t == 0){
+    void f(int i,int [] nums,int t,List<Integer> ds,List<List<Integer>> ans){
+        if(t == 0 || i == nums.length){
             if(t == 0){
                 ans.add(new ArrayList(ds));
                 return;
             }
             return;
         }
-        if(t >= c[i]){
-            ds.add(c[i]);
-            f(i,c,t-c[i],ds,ans);
+        if(t >= nums[i]){
+            ds.add(nums[i]);
+            f(i,nums,t-nums[i],ds,ans);
             ds.remove(ds.size()-1);
         }
-        f(i+1,c,t,ds,ans);
+        f(i+1,nums,t,ds,ans);
     }
-    public List<List<Integer>> combinationSum(int[] c, int t) {
-        List <List<Integer>> ans = new ArrayList<>();
-        List <Integer> ds = new ArrayList<>();
-        f(0,c,t,ds,ans);
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        List<Integer> ds = new ArrayList<>();
+        f(0,candidates, target,ds,ans);
         return ans;
     }
 }
