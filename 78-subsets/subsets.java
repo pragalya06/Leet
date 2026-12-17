@@ -29,22 +29,21 @@
 
 
 class Solution {
-    void f(int i,int [] nums,int sum,List<Integer>ds,List<List<Integer>> ans){
+    void f(int i,int[] nums,List<Integer> ds , List<List<Integer>> ans){
         if(i == nums.length){
-            ans.add(new ArrayList(ds));
+            ans.add (new ArrayList(ds));
             return;
         }
         ds.add(nums[i]);
-        f(i+1,nums,sum+nums[i],ds,ans);
+        f(i+1,nums,ds,ans);
         ds.remove(ds.size()-1);
-        f(i+1,nums,sum,ds,ans);
+        f(i+1,nums,ds,ans);
     }
     public List<List<Integer>> subsets(int[] nums) {
-        List<Integer> ds = new ArrayList<>();
         List<List<Integer>> ans = new ArrayList<>();
-        f(0,nums,0,ds,ans);
+        List<Integer> ds = new ArrayList<>();
+        f(0,nums,ds,ans);
         return ans;
-
 
 
 
