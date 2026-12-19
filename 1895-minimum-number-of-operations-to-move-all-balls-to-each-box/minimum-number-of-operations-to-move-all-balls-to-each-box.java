@@ -1,6 +1,5 @@
 class Solution {
-    public int[] minOperations(String boxes) {
-        int [] arr = new int [boxes.length()]; 
+    public int[] minOperations(String boxes) { 
         int [] p = new int [boxes.length()]; 
         int [] s = new int [boxes.length()];
         int n = boxes.length();
@@ -15,9 +14,9 @@ class Solution {
             if(boxes.charAt(n-i-1) == '1') cs++; 
         }
         for(int i = 0;i<n;i++){
-            arr[i] = p[i]+s[i];
+            p[i]+=s[i];
         }
-        return arr;
+        return p;
 
         // int [] arr = new int[boxes.length()];
         // for(int i = 0;i<boxes.length();i++){
